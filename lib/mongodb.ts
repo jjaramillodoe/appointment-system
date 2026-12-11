@@ -31,6 +31,11 @@ async function dbConnect() {
   if (!cached.promise) {
     const opts: any = {
       bufferCommands: false,
+      // Cluster0 is shared by several D79 apps, so keep this app's share of connections small.
+      // appName labels these connections in Atlas.
+      appName: 'appointment-system',
+      maxPoolSize: 5,
+      maxIdleTimeMS: 60_000,
       serverSelectionTimeoutMS: 10000, // 10 seconds timeout
       socketTimeoutMS: 45000, // 45 seconds socket timeout
       connectTimeoutMS: 10000, // 10 seconds connection timeout
